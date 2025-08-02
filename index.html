@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Por mais momentos ao seu lado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather&display=swap" rel="stylesheet" />
+  <style>
+    @keyframes cair {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg) opacity: 0; }
+    }
+
+    @keyframes flutuar {
+      0% { transform: translateY(0px) translateX(0px) rotate(var(--rotacao)); }
+      25% { transform: translateY(-6px) translateX(-4px) rotate(calc(var(--rotacao) + 1deg)); }
+      50% { transform: translateY(0px) translateX(4px) rotate(calc(var(--rotacao) - 1deg)); }
+      75% { transform: translateY(-6px) translateX(2px) rotate(calc(var(--rotacao) + 0.5deg)); }
+      100% { transform: translateY(0px) translateX(0px) rotate(var(--rotacao)); }
+    }
+
+    @keyframes flutuarFoto {
+      0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+      25% { transform: translateY(-6px) translateX(-4px) rotate(0.5deg); }
+      50% { transform: translateY(0px) translateX(4px) rotate(-0.5deg); }
+      75% { transform: translateY(-6px) translateX(2px) rotate(0.3deg); }
+      100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+    }
+
+    @keyframes brilhar {
+      0%, 100% { opacity: 1; text-shadow: 0 0 6px #ffb6c1; }
+      50% { opacity: 0.6; text-shadow: 0 0 14px #ff6b9d; }
+    }
+
+    .piscando {
+      animation: brilhar 1.4s ease-in-out infinite;
+    }
+
+    .petala {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: cair linear infinite;
+      color: #7b1125;
+      text-shadow: 0 0 6px #a33547;
+    }
+
+    body {
+      background: 
+        radial-gradient(circle at center, rgba(123,17,37,0.5) 0%, rgba(42,14,18,0.9) 80%),
+        url('velas-fundo.jpg') center center no-repeat,
+        linear-gradient(135deg, #4b0c14 0%, #7b1125 60%, #2a0e12 100%);
+      background-size: cover, cover, cover;
+      color: #f3e6d3;
+      font-family: 'Merriweather', serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 25px 30px;
+      background: rgba(60, 10, 15, 0.7);
+      border-radius: 15px;
+      max-width: 900px;
+      margin: 50px auto;
+      box-shadow: 0 0 40px rgba(171, 65, 75, 0.8);
+      border: 1.5px solid #a33547;
+    }
+
+    .hearts::before {
+      content: '💖 🧀 🍷 🕯️ 🥖';
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 15px;
+      color: #d99a82;
+      text-shadow: 0 0 8px #a33547;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: 3.8rem;
+      margin-bottom: 5px;
+      color: #e3b2a5;
+      text-shadow: 0 0 10px #a33547;
+      animation: flutuarFoto 10s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-style: italic;
+      color: #e3b2a5;
+      text-shadow: 0 0 6px #7b1125;
+      margin-bottom: 30px;
+      font-family: 'Merriweather', serif;
+      animation: flutuarFoto 10s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .photos {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 35px;
+    }
+
+    .top-photo img,
+    .bottom-photos img {
+      animation: flutuarFoto 8s ease-in-out infinite;
+      transition: transform 0.3s ease;
+    }
+
+    /* Fotos maiores */
+    .top-photo img {
+      max-width: 90%;
+      max-height: 600px;
+      height: auto;
+      border-radius: 25px;
+      box-shadow: 0 0 30px rgba(171, 65, 75, 0.9);
+      border: 4px solid #a33547;
+      filter: brightness(0.9);
+    }
+
+    .bottom-photos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .bottom-photos img {
+      max-width: 400px;
+      max-height: 600px;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(171, 65, 75, 0.7);
+      border: 3px solid #a33547;
+      filter: brightness(0.92);
+    }
+
+    .countdown {
+      font-size: 2.2rem;
+      margin-top: 25px;
+      color: #e3b2a5;
+      text-shadow: 0 0 8px #7b1125;
+      font-family: 'Merriweather', serif;
+    }
+
+    .label {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      color: #d1b895;
+      font-style: italic;
+      text-shadow: 0 0 5px #7b1125;
+      font-family: 'Merriweather', serif;
+    }
+
+    .postits-container {
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+
+    .cartas-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .carta {
+      position: relative;
+      color: #5a2a25;
+      max-width: 340px;
+      padding: 24px 28px;
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      box-shadow: 7px 7px 18px rgba(123, 17, 37, 0.8);
+      border-radius: 10px;
+      text-align: left;
+      border: 2px solid #a33547;
+      animation: flutuar 6s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      --rotacao: -2deg;
+      background: #faecd7;
+      overflow-y: auto;
+      max-height: 220px;
+    }
+
+    .carta::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .carta::-webkit-scrollbar-thumb {
+      background-color: #a33547;
+      border-radius: 10px;
+    }
+
+    .carta::-webkit-scrollbar-track {
+      background: #faecd7;
+    }
+
+    .carta::before {
+      content: "";
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 18px;
+      background: #d99a82;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(123, 17, 37, 0.6);
+    }
+
+    .cartaEspecial {
+      background: #ffeaf0 !important;
+      border: 3px dashed #d66b85 !important;
+    }
+
+    .cartaEspecial::before {
+      background: #f7a9b8 !important;
+      box-shadow: 0 0 10px rgba(255, 105, 135, 0.6) !important;
+    }
+
+    .carta:hover {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 10px 10px 20px rgba(123, 17, 37, 0.9);
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .cartas-row {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .carta {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+    }
+
+    #playBtn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      padding: 10px 18px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #7b1125;
+      color: #f3e6d3;
+      box-shadow: 0 0 14px rgba(171, 65, 75, 0.9);
+      transition: background-color 0.3s ease;
+      z-index: 1000;
+      font-family: 'Merriweather', serif;
+    }
+
+    #playBtn:hover {
+      background-color: #a33547;
+    }
+
+    /* Máquina de escrever estilo do código 1 */
+    .typewriter-container {
+      border: 4px double #ff69b4;
+      border-radius: 20px;
+      padding: 30px;
+      background: rgba(255, 240, 245, 0.8);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      color: #333;
+      text-align: center;
+      max-width: 700px;
+      margin: 40px auto 60px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .typewriter-text {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ff69b4;
+      animation: typing 4s steps(40, end), blink 0.7s infinite;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink {
+      0% {
+        border-color: transparent;
+      }
+      50% {
+        border-color: #ff69b4;
+      }
+      100% {
+        border-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="playBtn">Tocar Música</button>
+  <audio id="musica" loop>
+    <source src="ferrugem-ate-que-enfim.mp3" type="audio/mpeg" />
+    Seu navegador não suporta áudio HTML5.
+  </audio>
+
+  <div class="container hearts">
+    <h1>Por mais momentos ao seu lado <span class="piscando">💖💖</span></h1>
+    <h2>Nosso amor não conta as horas — ele as vive.</h2>
+
+    <div class="photos">
+      <div class="top-photo">
+        <img src="1.jpg" alt="Foto 1" />
+      </div>
+      <div class="bottom-photos">
+        <img src="2.jpg" alt="Foto 2" />
+        <img src="3.jpg" alt="Foto 3" />
+      </div>
+    </div>
+
+    <div class="countdown" id="contador"></div>
+    <div class="label">Desde 22 de Junho de 2025</div>
+  </div>
+
+  <!-- Máquina de escrever do código 1 integrada -->
+  <div class="typewriter-container">
+    <div id="typewriter" class="typewriter-text"></div>
+  </div>
+
+  <div class="postits-container">
+    <div class="cartas-row">
+      <div class="carta">
+        <p><strong>Jamais caia, roube, engane ou beba...</strong><br />
+        Se for cair, que seja nos braços de seu amor;<br />
+        Se for roubar, roube boas amizades;<br />
+        Se for enganar, engane a morte;<br />
+        E se for beber, beba nos momentos de tirar o seu fôlego.</p>
+      </div>
+      <div class="carta">
+        <p><strong>— O que você faz se a vida te der limões?</strong><br />
+        — Faça uma limonada! 🤨<br />
+        — Não, você pega os limões e espreme nos olhos de quem te irritou! 😁</p>
+      </div>
+      <div class="carta">
+        <p><strong>— O amor nem sempre é bonito, Tate.</strong><br />
+        Às vezes você passa o tempo inteiro desejando que um dia ele mude.<br />
+        Que melhore. E aí, antes que perceba, você já voltou para a estaca zero<br />
+        e perdeu o seu coração no caminho.</p>
+      </div>
+    </div>
+
+    <div class="cartas-row" style="margin-top: 30px;">
+      <div class="carta">
+        <p>Continue sendo essa versão sua que está florescendo.<br />
+        Você está linda — por dentro e por fora.<br />
+        E está no caminho certo.</p>
+      </div>
+      <div class="carta">
+        <p>O povo de antigamente deveria ensinar o que é amor de verdade.</p>
+      </div>
+      <div class="carta cartaEspecial" id="cartaRolagem" style="max-height: 180px; overflow-y: auto;">
+        <p>
+          <strong>2 de abril de 2025, meu amor... <span class="piscando">💖💖</span></strong><br />
+          Foi exatamente nesta data que nossa história começou com você me mandando mensagem perguntando se eu ou Ulisses estávamos no IFF ainda, pois estava entendida e queria conversar.<br />
+          Fico pensando comigo mesmo o que teria acontecido se você não tivesse mandado mensagem. <span class="piscando">Vlw dnv universo! 💞</span><br />
+          Daí em diante começamos a conversar bastante, diria que todos os dias...<br />
+          E hoje estamos aqui, comemorando nosso primeiro mêsversário de namoro.<br />
+          Que seja o primeiro de muitos pela frente.<br />
+          <strong>Eu te amo, meu amor. <span class="piscando">💘</span></strong><br />
+          E mais uma vez... valeu universo, por me permitir estar ao lado dela, fechadão com tu. <span class="piscando">💕</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Linha do tempo -->
+  <div class="timeline">
+    <div class="timeline-event left">
+      <strong>02/04/2025</strong><br />
+      Começamos a conversar
+    </div>
+    <div class="timeline-event right">
+      <strong>29/05/2025</strong><br />
+      Primeiro beijo
+    </div>
+    <div class="timeline-event left">
+      <strong>22/06/2025</strong><br />
+      Pedido de namoro
+    </div>
+    <div class="timeline-event right">
+      <strong>29/06/2025</strong><br />
+      Conversa com a sogra
+    </div>
+  </div>
+
+  <!-- Post-it adicional -->
+  <div class="postits-container" style="max-width: 500px; margin: 40px auto;">
+    <div class="carta cartaEspecial" style="max-height: 220px; overflow-y: auto;">
+      <p>Que venham muitos momentos inesquecíveis, com muito amor, vinho e queijo! 🧀🍷💖</p>
+    </div>
+  </div>
+
+  <script>
+    // Música play/pause
+    const playBtn = document.getElementById('playBtn');
+    const musica = document.getElementById('musica');
+
+    playBtn.addEventListener('click', () => {
+      if (musica.paused) {
+        musica.play();
+        playBtn.textContent = 'Pausar Música';
+      } else {
+        musica.pause();
+        playBtn.textContent = 'Tocar Música';
+      }
+    });
+
+    // Contador regressivo desde 22/06/2025
+    const contador = document.getElementById('contador');
+    const dataInicio = new Date('2025-06-22T00:00:00');
+
+    function atualizarContador() {
+      const agora = new Date();
+      let diff = agora - dataInicio;
+
+      if (diff < 0) {
+        contador.textContent = 'Ainda não começou';
+        return;
+      }
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+      const segundos = Math.floor((diff / 1000) % 60);
+
+      contador.textContent = `${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos`;
+    }
+
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    // Máquina de escrever animada com frases rotativas (do primeiro código)
+    const frases = [
+      "Por mais momentos ao seu lado...",
+      "Por mais risos compartilhados...",
+      "Por mais sonhos realizados juntos...",
+      "Por mais amor, sempre.",
+      "Que cada instante seja inesquecível.",
+      "Nosso amor em cada palavra digitada."
+    ];
+
+    const typewriterEl = document.getElementById('typewriter');
+    let fraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 120;
+    let pauseTime = 1500;
+
+    function type() {
+      const current = fraseIndex % frases.length;
+      const fullText = frases[current];
+
+      if (!isDeleting) {
+        typewriterEl.textContent = fullText.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === fullText.length) {
+          isDeleting = true;
+          setTimeout(type, pauseTime);
+          return;
+        }
+      } else {
+        typewriterEl.textContent = fullText.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          fraseIndex++;
+        }
+      }
+      setTimeout(type, isDeleting ? typingSpeed / 2 : typingSpeed);
+    }
+
+    type();
+
+    // Adicionar pétalas caindo (feito no segundo código)
+    function criarPetala() {
+      const petala = document.createElement('div');
+      petala.classList.add('petala');
+      petala.textContent = '🍷';
+      petala.style.left = Math.random() * window.innerWidth + 'px';
+      petala.style.animationDuration = (5 + Math.random() * 5) + 's';
+      petala.style.fontSize = (15 + Math.random() * 30) + 'px';
+      petala.style.opacity = Math.random();
+      petala.style.setProperty('--rotacao', (Math.random() * 360) + 'deg');
+      document.body.appendChild(petala);
+
+      setTimeout(() => {
+        petala.remove();
+      }, 10000);
+    }
+
+    setInterval(criarPetala, 800);
+
+  </script>
+</body>
+</html>
